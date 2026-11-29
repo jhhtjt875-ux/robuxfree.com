@@ -387,6 +387,23 @@ function deleteAll(){
 }
 
 </script>
+<script type="module">
+  // Import Firebase
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-analytics.js";
 
+  const firebaseConfig = {
+    apiKey: "AIzaSyC_UtwobNtIj5oPS3e1qp4m-25SSD8Hl6w",
+    authDomain: "raja-games-f3385.firebaseapp.com",
+    projectId: "raja-games-f3385",
+    storageBucket: "raja-games-f3385.firebasestorage.app",
+    messagingSenderId: "235485349860",
+    appId: "1:235485349860:web:5891612e090607ce07a9f1",
+    measurementId: "G-P828PYCCBP"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
 </body>
 </html>
