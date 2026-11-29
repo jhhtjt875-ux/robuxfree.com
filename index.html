@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAJA GAMES</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:20px;
+  background:#080e1b;
+  color:#fff;
+  font-family:Arial
+}
+
+.container{
+  max-width:440px;
+  margin:auto
+}
+
+.card{
+  background:#18243a;
+  padding:22px;
+  border-radius:17px;
+  margin-bottom:22px;
+  border:1px solid #30425d
+}
+
+h1,h2{text-align:center}
+
+input,button{
+  width:100%;
+  padding:14px;
+  margin:9px 0;
+  border:0;
+  border-radius:9px
+}
+
+input{
+  background:#0b1424;
+  color:#fff
+}
+
+button{
+  background:#2589ed;
+  color:#fff;
+  font-weight:bold
+}
+
+.small{
+  color:#a9bad0;
+  font-size:13px;
+  line-height:1.6
+}
+
+.user{
+  background:#273751;
+  padding:13px;
+  border-radius:10px;
+  margin:10px 0;
+  overflow-wrap:anywhere
+}
+
+.admin{
+  margin-top:80px;
+  background:#101827
+}
+
+.danger{
+  background:#bd3545
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- التسجيل التجريبي -->
+
+<div class="card">
+
+<h1>🎮 RAJA GAMES</h1>
+
+<p class="small" style="text-align:center">
+منصة الحسابات التجريبية
+</p>
+
+<h2>👤 اسم المستخدم الوهمي</h2>
+
+<input
+  id="username"
+  type="text"
+  placeholder="مثال: dhzizhz">
+
+<h2>🔑 كلمة المرور التجريبية</h2>
+
+<input
+  id="password"
+  type="text"
+  placeholder="مثال: Eiehej">
+
+<button onclick="registerDemo()">
+إنشاء الحساب التجريبي
+</button>
+
+<p id="message" class="small"></p>
+
+</div>
+
+
+<!-- ADMIN -->
+
+<div class="card admin">
+
+<h2>🔐 ADMIN PANEL</h2>
+
+<input
+  id="adminCode"
+  type="password"
+  placeholder="كود الأدمن">
+
+<button onclick="adminLogin()">
+دخول الأدمن
+</button>
+
+<div id="dashboard" hidden>
+
+<hr>
+
+<h2>📋 الحسابات التجريبية</h2>
+
+<p id="count" class="small"></p>
+
+<div id="users"></div>
+
+<button
+  class="danger"
+  onclick="deleteAll()">
+حذف جميع الحسابات
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+const ADMIN_CODE = "RAJA2026";
+
+
+function getAccounts(){
+
+  return JSON.parse(
+    localStorage.getItem("rajaDemoAccounts")
+    || "[]"
+  );
+
+}
+
+
+function registerDemo(){
+
+  const username =
+    document.getElementById("username")
+    .value.trim();
+
+  const password =
+    document.getElementById("password")
+    .value.trim();
+
+  const message =
+    document.getElementById("message");
+
+
+  if(username.length < 3){
+
+    message.textContent =
+    "اسم المستخدم خاصو 3 حروف على الأقل.";
+
+    return;
+
+  }
+
+
+  if(password.length < 3){
+
+    message.textContent =
+    "كلمة المرور التجريبية خاصها 3 حروف على الأقل.";
+
+    return;
+
+  }
+
+
+  let accounts =
+    getAccounts();
+
+
+  if(accounts.some(
+    a => a.username.toLowerCase()
+    === username.toLowerCase()
+  )){
+
+    message.textContent =
+    "هاد الاسم موجود من قبل.";
+
+    return;
+
+  }
+
+
+  accounts.push({
+
+    username: username,
+
+    password: password,
+
+    date: new Date()
+    .toLocaleString()
+
+  });
+
+
+  localStorage.setItem(
+    "rajaDemoAccounts",
+    JSON.stringify(accounts)
+  );
+
+
+  message.textContent =
+  "✅ تم إنشاء الحساب التجريبي.";
+
+  document.getElementById("username")
+  .value = "";
+
+  document.getElementById("password")
+  .value = "";
+
+}
+
+
+function adminLogin(){
+
+  const code =
+    document.getElementById("adminCode")
+    .value;
+
+
+  if(code !== ADMIN_CODE){
+
+    alert("❌ كود الأدمن خاطئ!");
+
+    return;
+
+  }
+
+
+  document.getElementById("dashboard")
+  .hidden = false;
+
+  showAccounts();
+
+}
+
+
+function showAccounts(){
+
+  const accounts =
+    getAccounts();
+
+  const users =
+    document.getElementById("users");
+
+
+  users.innerHTML = "";
+
+
+  document.getElementById("count")
+  .textContent =
+  "عدد الحسابات: "
+  + accounts.length;
+
+
+  if(accounts.length === 0){
+
+    users.textContent =
+    "ما كاين حتى حساب تجريبي.";
+
+    return;
+
+  }
+
+
+  accounts.forEach((account,index)=>{
+
+    const div =
+      document.createElement("div");
+
+    div.className = "user";
+
+
+    const name =
+      document.createElement("p");
+
+    name.textContent =
+      "👤 اسم المستخدم الوهمي: "
+      + account.username;
+
+
+    const pass =
+      document.createElement("p");
+
+    pass.textContent =
+      "🔑 كلمة المرور التجريبية: "
+      + account.password;
+
+
+    const date =
+      document.createElement("p");
+
+    date.className = "small";
+
+    date.textContent =
+      "📅 " + account.date;
+
+
+    const del =
+      document.createElement("button");
+
+    del.className = "danger";
+
+    del.textContent =
+      "حذف الحساب";
+
+
+    del.onclick = function(){
+
+      let updated =
+        getAccounts();
+
+      updated.splice(index,1);
+
+      localStorage.setItem(
+        "rajaDemoAccounts",
+        JSON.stringify(updated)
+      );
+
+      showAccounts();
+
+    };
+
+
+    div.appendChild(name);
+    div.appendChild(pass);
+    div.appendChild(date);
+    div.appendChild(del);
+
+    users.appendChild(div);
+
+  });
+
+}
+
+
+function deleteAll(){
+
+  if(confirm(
+    "واش متأكد بغيتي تحذف جميع الحسابات التجريبية؟"
+  )){
+
+    localStorage.removeItem(
+      "rajaDemoAccounts"
+    );
+
+    showAccounts();
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
